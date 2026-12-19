@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "jose": "^6.3.1"
+  }
+}

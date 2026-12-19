@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAKO Team · Mods para Minecraft Java</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="marreta.png">
+<header><a class="marca" href="#">HAKO <span>TEAM</span></a><nav><a href="#mods">Mods</a><a href="#missoes">Missões ↘</a></nav></header>
+<main>
+<section id="mods">
+<div class="titulo"><h1>Baixe os mods<span>.</span></h1><div class="versao">Minecraft Java 26.4.1 · Fabric</div></div>
+<div class="dupla">
+<article>
+<div class="arte"><b>01 / MINERAÇÃO</b><img src="marreta.png" alt="Marreta de diamante em pixel art"></div>
+<div class="ficha"><h2>Marreta</h2>
+<p>Abra túneis com golpes de 3 × 3, derrube árvores inteiras e desmonte construções de madeira.</p>
+<a class="botao" download href="hako-marreta-fabric-0.1.0.jar">Baixar Marreta <small>0.1.0 · JAR ↓</small></a></div>
+</article>
+<article>
+<div class="arte"><b>02 / SEGURANÇA</b><img src="guardiao.png" alt="Sensor de proximidade do Guardião"></div>
+<div class="ficha"><h2>Guardião</h2>
+<p>Proteja seus baús com a Trava Aurora. Monte um perímetro com alarmes, armadilhas e cercas eletrificadas.</p>
+<a class="botao" download href="guardiao-original-0.1.0.jar">Baixar Guardião <small>0.1.0 · JAR ↓</small></a></div>
+</article>
+</div>
+<details><summary>Como instalar</summary>
+<ol><li>Use Java 25 e instale o <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> 0.20.1 ou superior para Minecraft Java 26.4.1.</li>
+<li>Coloque a <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> 0.169.5+26.4.1 e os arquivos JAR escolhidos na pasta <code>mods</code> do jogo.</li>
+<li>Abra o perfil Fabric e teste em um mundo novo. São versões experimentais para Java, incompatíveis com Bedrock.</li></ol>
+<a href="SHA256SUMS">Conferir integridade dos arquivos</a></details>
+<details><summary>Novidades da versão 0.1.0</summary>
+<p>Na Marreta, o impacto da Brita acompanha a direção do olhar, inclusive no teto. No Guardião, os registros de acesso ficam salvos por dimensão.</p></details>
+</section>
+<section id="missoes">
+<div><div class="rotulo">MISSÕES DA COMUNIDADE</div><h2>O que falta<br>no seu mundo?</h2>
+<p>Conte uma ideia ou um problema, sem criar conta. A equipe recebe o texto em privado. Guarde o protocolo para acompanhar a missão neste aparelho.</p></div>
+<form method="post">
+<label>Apelido opcional<input name="alias" maxlength="32" autocomplete="off"></label>
+<input name="site" hidden autocomplete="off">
+<label>Mod<select name="mod"><option>Marreta</option><option>Guardião</option></select></label>
+<label>Comentário<textarea name="body" required maxlength="450" placeholder="Queria que o alarme avisasse quando alguém entrasse na minha base…"></textarea></label>
+<button class="botao" disabled>Enviar comentário <span>↗</span></button>
+<small>Não inclua dados pessoais. Após o envio, o comentário fica salvo na equipe e entra na fila de revisão.</small>
+<p role="status"></p></form>
+<div class="estados"><h3>Minhas missões</h3>
+<nav id="filtros"></nav><div id="lista"></div></div>
+</section></main>
+<footer>HAKO TEAM · Projeto independente da comunidade. Sem vínculo oficial com a Mojang ou a Microsoft.</footer>
+<script src="missoes.js"></script>
+</html>
