@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "site": "https://lucasdoreac.github.io/hako-team/",
+  "regras": "Fonte única das versões. Edite só este arquivo e rode: python3 scripts/catalogo.py gerar. estado: publicado (arquivo hospedado em docs/ com hash conferido), candidata (ainda sem upload, sem link) ou nao-verificada (sem prova autenticada, sem link). tipo release exige evidencia_publicacao e confirmado_em.",
+  "entradas": [
+    {
+      "id": "marreta-java-0.1.0",
+      "produto": "marreta",
+      "nome": "Marreta",
+      "plataforma": "Minecraft Java 26.4.1 · Fabric",
+      "versao": "0.1.0",
+      "tipo": "alpha",
+      "estado": "publicado",
+      "arquivo": "hako-marreta-fabric-0.1.0.jar",
+      "sha256": "a3c49758a67d370501fe45ca5bbfcf3b9dde55e4d7ca3d788e7fb1a249b4a4ce",
+      "nota": "Build de 20/12/2026, anterior à correção de durabilidade. Em revisão no CurseForge (projeto 1887954), ainda não aprovado lá."
+    },
+    {
+      "id": "guardiao-java-0.1.0",
+      "produto": "guardiao",
+      "nome": "Guardião",
+      "plataforma": "Minecraft Java 26.4.1 · Fabric",
+      "versao": "0.1.0",
+      "tipo": "alpha",
+      "estado": "publicado",
+      "arquivo": "guardiao-original-0.1.0.jar",
+      "sha256": "7968b334af76a053082ce289ef864204112cf17fa3a1371a8e96eab117cf63b0",
+      "nota": "Experimental."
+    },
+    {
+      "id": "marreta-java-0.1.1",
+      "produto": "marreta",
+      "nome": "Marreta",
+      "plataforma": "Minecraft Java 26.4.1 · Fabric",
+      "versao": "0.1.1",
+      "tipo_alvo": "release",
+      "estado": "candidata",
+      "sha256": "8e6a035dc280c76274f51220a951b8cb8c97edf18273d40a2daea76a824e769f",
+      "nota": "Durabilidade igual à vanilla. Sem upload: aguarda teste jogável real e decisão do Hako."
+    },
+    {
+      "id": "marreta-bedrock-1.3.10",
+      "produto": "marreta-bedrock",
+      "nome": "Marreta Bedrock",
+      "plataforma": "Minecraft Bedrock",
+      "versao": "1.3.10",
+      "estado": "nao-verificada",
+      "fonte": "https://www.curseforge.com/minecraft-bedrock/addons/marreta",
+      "nota": "Sem verificação autenticada no painel nesta data. Passa a publicado só com evidencia_publicacao e confirmado_em."
+    }
+  ]
+}

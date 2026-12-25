@@ -1,0 +1,32 @@
+name: Catálogo
+
+# Nunca publica nem envia arquivo. Só valida e consulta.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * *"   # checagem diária das URLs públicas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tests/test_catalogo.py
+      - run: python3 -I scripts/catalogo.py validar
+
+  publico:
+    # Em push: confere o que está no ar. Mismatch falha o job e avisa; o rollback é reverter o merge.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 90
+        if: github.event_name == 'push'
+      - run: python3 -I scripts/catalogo.py online
