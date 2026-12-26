@@ -102,7 +102,7 @@ def tabela():
             st = (f'{TIPOS[e["tipo"]]}, publicada no CurseForge (confirmada em {esc(e["confirmado_em"])}) · '
                   f'<a href="{esc(e["url_externa"])}" rel="noopener">arquivo</a>.{verif(e)}')
         elif e["estado"] == "candidata":
-            st = f'Candidata a {TIPOS[e["tipo_alvo"]]}, ainda sem download'
+            st = 'Candidata anterior, sem download' if e.get('anterior') else f'Candidata a {TIPOS[e["tipo_alvo"]]}, ainda sem download'
         else:
             st = "Sem verificação autenticada, sem download"
         linhas.append(f'<tr><td>{esc(e["nome"])} {esc(e["versao"])}</td><td>{esc(e["plataforma"])}</td><td>{st}</td></tr>')
@@ -121,6 +121,9 @@ def readme_bloco():
                    f'Sem cópia nem hash locais.' + (f' Última checagem pública {v["data"]}: {v["resultado"]} ({v["detalhe"]}).' if v else ""))
     for e in CAT["entradas"]:
         if e["estado"] in ("candidata", "nao-verificada"):
+            if e["estado"] == "candidata" and e.get("anterior"):
+                out.append(f'- {e["nome"]} {e["versao"]} ({e["plataforma"]}) · candidata anterior, sem download.')
+                continue
             out.append(f'- {e["nome"]} {e["versao"]} ({e["plataforma"]}): '
                        f'{"candidata, sem download" if e["estado"]=="candidata" else "sem verificação autenticada, sem download"}.')
     return "\n".join(out)
