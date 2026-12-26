@@ -6,10 +6,14 @@ Página pública de downloads e missões dos mods **Marreta** e **Guardião** pa
 
 ![Prévia da página HAKO Team mostrando os mods Marreta e Guardião](docs/previa-social.png)
 
-## Downloads (0.1.0)
+## Downloads (gerado de `catalogo.json`; não edite à mão)
 
-- **Marreta** — golpes 3 × 3, derrubada de árvores inteiras e desmonte de construções de madeira: [`hako-marreta-fabric-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.0.jar)
-- **Guardião** — Trava Aurora para baús, alarmes, armadilhas e cercas eletrificadas: [`guardiao-original-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/guardiao-original-0.1.0.jar)
+<!--catalogo:downloads-->
+- **Marreta** 0.1.0 (Alpha, Minecraft Java 26.4.1 · Fabric): [`hako-marreta-fabric-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.0.jar), SHA-256 `a3c49758a67d370501fe45ca5bbfcf3b9dde55e4d7ca3d788e7fb1a249b4a4ce`
+- **Guardião** 0.1.0 (Alpha, Minecraft Java 26.4.1 · Fabric): [`guardiao-original-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/guardiao-original-0.1.0.jar), SHA-256 `7968b334af76a053082ce289ef864204112cf17fa3a1371a8e96eab117cf63b0`
+- **Marreta Bedrock** 1.3.10 (Release, Minecraft Bedrock): [arquivo no CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/marreta/files/10587281), publicada e confirmada em 2026-12-24. Sem cópia nem hash locais. Última checagem pública 2026-12-25: inconclusiva (HTTP 403 sem login; não apaga a confirmação anterior).
+- Marreta 0.1.1 (Minecraft Java 26.4.1 · Fabric): candidata, sem download.
+<!--/catalogo:downloads-->
 - **Integridade dos arquivos:** [`docs/SHA256SUMS`](docs/SHA256SUMS)
 
 ## Como instalar
@@ -27,3 +31,13 @@ Envie ideias ou problemas sem precisar criar conta pela seção [Missões](https
 ---
 
 Projeto independente da comunidade. Sem vínculo oficial com a Mojang ou a Microsoft.
+
+## Catálogo de versões (fonte única)
+
+Tudo o que a página e este README dizem sobre versões vem de [`catalogo.json`](catalogo.json). Não edite os blocos `<!--catalogo:...-->` à mão.
+
+- Atualizar: edite `catalogo.json`, rode `python3 scripts/catalogo.py gerar`, abra PR. O CI roda `validar` e `tests/test_catalogo.py`; hash diferente, arquivo ausente, Release sem `evidencia_publicacao` e `confirmado_em`, ou link para preview/repositório privado bloqueiam o merge.
+- Estados: `publicado` (JAR hospedado em `docs/`, hash conferido), `candidata` e `nao-verificada` (nunca têm link). Só vira Release com prova da publicação oficial.
+- Depois de uma publicação aprovada (CurseForge, GitHub): um PR muda a entrada para `publicado` e copia o JAR aprovado para `docs/`. Nada aqui envia ou publica arquivos.
+- Checagem diária e após cada push na `main`: `python3 scripts/catalogo.py online` baixa cada JAR pela URL pública e compara o hash. 404, 403, erro ou hash diferente falham, nunca aprovam.
+- Reverter: `git revert` do merge do catálogo; o Pages (`main`, `/docs`) volta ao estado anterior.
