@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "site": "https://lucasdoreac.github.io/hako-team/",
-  "regras": "Fonte única das versões. Edite só este arquivo e rode: python3 scripts/catalogo.py gerar. estado: publicado (arquivo hospedado em docs/ com hash conferido), candidata (ainda sem upload, sem link) ou nao-verificada (sem prova autenticada, sem link). tipo release exige evidencia_publicacao e confirmado_em.",
+  "regras": "Fonte única das versões. Edite só este arquivo e rode: python3 scripts/catalogo.py gerar. estado: publicado (JAR em docs/ com hash conferido), externo (distribuição oficial em outro site, link exato e evidência, sem arquivo local e sem hash), candidata ou nao-verificada (nunca têm link). tipo release exige evidencia_publicacao e confirmado_em.",
   "entradas": [
     {
       "id": "marreta-java-0.1.0",
@@ -44,9 +44,17 @@
       "nome": "Marreta Bedrock",
       "plataforma": "Minecraft Bedrock",
       "versao": "1.3.10",
-      "estado": "nao-verificada",
-      "fonte": "https://www.curseforge.com/minecraft-bedrock/addons/marreta",
-      "nota": "Sem verificação autenticada no painel nesta data. Passa a publicado só com evidencia_publicacao e confirmado_em."
+      "tipo": "release",
+      "estado": "externo",
+      "url_externa": "https://www.curseforge.com/minecraft-bedrock/addons/marreta/files/10587281",
+      "evidencia_publicacao": "Arquivo 10587281 do projeto 1856455 no CurseForge, aprovado e publicado como Release, conferido no painel autenticado em 24/12/2026 (relato do Dot, revisão do PR 4). Sete arquivos antigos foram arquivados com autorização do Hako.",
+      "confirmado_em": "2026-12-24",
+      "ultima_verificacao": {
+        "data": "2026-12-25",
+        "resultado": "inconclusiva",
+        "detalhe": "HTTP 403 sem login; não apaga a confirmação anterior"
+      },
+      "nota": "Hospedado só no CurseForge: sem cópia nem hash local."
     }
   ]
 }

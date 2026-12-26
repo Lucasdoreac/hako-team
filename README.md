@@ -11,8 +11,8 @@ Página pública de downloads e missões dos mods **Marreta** e **Guardião** pa
 <!--catalogo:downloads-->
 - **Marreta** 0.1.0 (Alpha, Minecraft Java 26.4.1 · Fabric): [`hako-marreta-fabric-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.0.jar), SHA-256 `a3c49758a67d370501fe45ca5bbfcf3b9dde55e4d7ca3d788e7fb1a249b4a4ce`
 - **Guardião** 0.1.0 (Alpha, Minecraft Java 26.4.1 · Fabric): [`guardiao-original-0.1.0.jar`](https://lucasdoreac.github.io/hako-team/guardiao-original-0.1.0.jar), SHA-256 `7968b334af76a053082ce289ef864204112cf17fa3a1371a8e96eab117cf63b0`
+- **Marreta Bedrock** 1.3.10 (Release, Minecraft Bedrock): [arquivo no CurseForge](https://www.curseforge.com/minecraft-bedrock/addons/marreta/files/10587281), publicada e confirmada em 2026-12-24. Sem cópia nem hash locais. Última checagem pública 2026-12-25: inconclusiva (HTTP 403 sem login; não apaga a confirmação anterior).
 - Marreta 0.1.1 (Minecraft Java 26.4.1 · Fabric): candidata, sem download.
-- Marreta Bedrock 1.3.10 (Minecraft Bedrock): sem verificação autenticada, sem download.
 <!--/catalogo:downloads-->
 - **Integridade dos arquivos:** [`docs/SHA256SUMS`](docs/SHA256SUMS)
 
