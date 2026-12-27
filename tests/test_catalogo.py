@@ -29,6 +29,12 @@ class T(unittest.TestCase):
         h = c.render()["docs/index.html"]; self.assertNotIn("hako-marreta-fabric-0.1.1", h)
 
 
+class Versoes(unittest.TestCase):
+    def test_so_o_que_tem_download(self):
+        d = json.loads(c.render()["docs/versoes.json"])["downloads"]
+        self.assertNotIn("0.1.1", [x["versao"] for x in d])
+        self.assertEqual({x["mod"]: x["versao"] for x in d if x.get("atual")}, {"Marreta": "0.1.2", "Guardião": "0.1.0"})
+
 def ext(k): return k["entradas"][3]
 
 class Externo(unittest.TestCase):

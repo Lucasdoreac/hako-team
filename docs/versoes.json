@@ -1,0 +1,39 @@
+{
+ "downloads": [
+  {
+   "mod": "Marreta",
+   "versao": "0.1.0",
+   "tipo": "Alpha",
+   "plataforma": "Minecraft Java 26.4.1 · Fabric",
+   "url": "https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.0.jar",
+   "sha256": "a3c49758a67d370501fe45ca5bbfcf3b9dde55e4d7ca3d788e7fb1a249b4a4ce",
+   "atual": false
+  },
+  {
+   "mod": "Guardião",
+   "versao": "0.1.0",
+   "tipo": "Alpha",
+   "plataforma": "Minecraft Java 26.4.1 · Fabric",
+   "url": "https://lucasdoreac.github.io/hako-team/guardiao-original-0.1.0.jar",
+   "sha256": "7968b334af76a053082ce289ef864204112cf17fa3a1371a8e96eab117cf63b0",
+   "atual": true
+  },
+  {
+   "mod": "Marreta",
+   "versao": "0.1.2",
+   "tipo": "Release",
+   "plataforma": "Minecraft Java 26.4.1 · Fabric",
+   "url": "https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.2.jar",
+   "sha256": "04c8254b1a365c70e1ba551a208acfa9fe3c081ed78067ffa6d527be3163cea7",
+   "atual": true
+  },
+  {
+   "mod": "Marreta Bedrock",
+   "versao": "1.3.10",
+   "tipo": "Release",
+   "plataforma": "Minecraft Bedrock",
+   "url": "https://www.curseforge.com/minecraft-bedrock/addons/marreta/files/10587281",
+   "confirmado_em": "2026-12-24"
+  }
+ ]
+}
