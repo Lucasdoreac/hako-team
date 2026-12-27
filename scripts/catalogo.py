@@ -131,6 +131,19 @@ def readme_bloco():
 def sums():
     return "".join(f'{e["sha256"]}  {e["arquivo"]}\n' for e in sorted(publicadas(), key=lambda x: x["arquivo"]))
 
+def versoes():
+    """Só o que tem download: é o que a ferramenta WebMCP (docs/webmcp.js) entrega."""
+    atuais = {e["produto"]: e["id"] for e in publicadas()}
+    out = []
+    for e in publicadas() + externas():
+        d = {"mod": e["nome"], "versao": e["versao"], "tipo": TIPOS[e["tipo"]], "plataforma": e["plataforma"]}
+        if e["estado"] == "publicado":
+            d.update(url=url(e), sha256=e["sha256"], atual=atuais[e["produto"]] == e["id"])
+        else:
+            d.update(url=e["url_externa"], confirmado_em=e["confirmado_em"])
+        out.append(d)
+    return json.dumps({"downloads": out}, ensure_ascii=False, indent=1) + "\n"
+
 def troca(txt, nome, novo, ext="html"):
     a, b = (f"<!--catalogo:{nome}-->", f"<!--/catalogo:{nome}-->") if ext == "html" else (f"<!--catalogo:{nome}-->", f"<!--/catalogo:{nome}-->")
     m = re.compile(re.escape(a) + r".*?" + re.escape(b), re.S)
@@ -146,7 +159,7 @@ def render():
     idx = troca(idx, "externos", externos_html())
     rd = (RAIZ / "README.md").read_text(encoding="utf-8")
     rd = troca(rd, "downloads", readme_bloco())
-    return {"docs/index.html": idx, "README.md": rd, "docs/SHA256SUMS": sums()}
+    return {"docs/index.html": idx, "README.md": rd, "docs/SHA256SUMS": sums(), "docs/versoes.json": versoes()}
 
 def gerar():
     e = erros()
