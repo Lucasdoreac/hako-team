@@ -33,7 +33,7 @@ class Versoes(unittest.TestCase):
     def test_so_o_que_tem_download(self):
         d = json.loads(c.render()["docs/versoes.json"])["downloads"]
         self.assertNotIn("0.1.1", [x["versao"] for x in d])
-        self.assertEqual({x["mod"]: x["versao"] for x in d if x.get("atual")}, {"Marreta": "0.1.2", "Guardião": "0.1.0"})
+        self.assertEqual({x["mod"]: x["versao"] for x in d if x.get("atual")}, {"Marreta": "0.1.3", "Marreta Bedrock": "1.3.11", "Guardião": "0.1.0"})
 
 def ext(k): return k["entradas"][3]
 
@@ -74,6 +74,7 @@ class Online(unittest.TestCase):
     def rodar(self, externo, locais=True):
         orig = c.buscar
         def falso(u):
+            if "itch.io" in u: return 200, b""
             if "curseforge" in u: return externo, b""
             if u.endswith("/"): return 200, b""
             for e in c.publicadas():

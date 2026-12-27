@@ -59,10 +59,12 @@ const usar = `(async () => {
     return JSON.parse(await c.executeTool(f, entrada).catch(() => c.executeTool(f, JSON.stringify(entrada))));
   };
   const d = await chamar("list_downloads", { mod: "Marreta" });
-  const atual = d.downloads.find((x) => x.atual);
+  const principal = d.downloads.find((x) => x.atual);
+  if (principal.url !== "https://lucasdoreac.itch.io/marreta-java" || principal.versao !== "0.1.3") throw Error("Marreta Java");
+  const atual = d.downloads.find((x) => x.sha256 && x.versao === "0.1.2");
   const bytes = await (await fetch(new URL(atual.url.split("/").pop(), new URL("./", location.href.replace(/guardiao\\/$/, ""))))).arrayBuffer();
   const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return { nomes: t.map((x) => x.name).sort(), versao: atual.versao, hashConfere: hash === atual.sha256 };
+  return { nomes: t.map((x) => x.name).sort(), versao: principal.versao, hashConfere: hash === atual.sha256 };
 })()`;
 
 try {
@@ -77,7 +79,7 @@ try {
   await navegador([], async (abrir) => {
     const js = await abrir(base);
     const r = await js(`({ suporte: 'modelContext' in document, botoes: document.querySelectorAll('a.botao[download]').length, versoes: performance.getEntriesByName(new URL('versoes.json', location).href).length })`);
-    assert.deepEqual(r, { suporte: false, botoes: 2, versoes: 0 });
+    assert.deepEqual(r, { suporte: false, botoes: 1, versoes: 0 });
     console.log("ok sem WebMCP:", JSON.stringify(r));
   });
 } finally {

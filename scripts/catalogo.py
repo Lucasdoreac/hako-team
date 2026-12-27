@@ -18,7 +18,7 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 NOME_LOCAL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.(jar|mcaddon)$")
-HOSTS_EXTERNOS = {"www.curseforge.com"}
+HOSTS_EXTERNOS = {"www.curseforge.com", "lucasdoreac.itch.io"}
 URL_EXTERNA = re.compile(r"^https://(?P<h>[^/]+)/[A-Za-z0-9/_.-]+$")
 esc = lambda v: html.escape(str(v), quote=True)
 
@@ -74,11 +74,19 @@ def erros():
 def rotulo(e):
     return f"{e['nome']} {e['versao']} · {TIPOS[e['tipo']]}"
 
+def canal(e):
+    return "itch.io" if e["url_externa"].startswith("https://lucasdoreac.itch.io/") else "CurseForge"
+
+def atual(prod):
+    return max((e for e in publicadas() + externas() if e["produto"] == prod),
+               key=lambda e: tuple(map(int, e["versao"].split("."))), default=None)
+
 def botao(prod):
-    lista = [x for x in publicadas() if x["produto"] == prod]
-    if not lista:
+    e = atual(prod)
+    if e and e["estado"] == "externo":
+        return link_externo(e)
+    if not e:
         return "<small>Sem download publicado.</small>"
-    e = lista[-1]
     return (f'<a class="botao" download href="{esc(e["arquivo"])}">Baixar {esc(e["nome"])} '
             f'<small>{esc(e["versao"])} · {TIPOS[e["tipo"]]} · JAR ↓</small></a>')
 
@@ -86,12 +94,13 @@ def verif(e):
     v = e.get("ultima_verificacao")
     return f' Última checagem pública {esc(v["data"])}: {esc(v["resultado"])} ({esc(v["detalhe"])}).' if v else ""
 
+def link_externo(e):
+    return (f'<a class="botao" href="{esc(e["url_externa"])}" rel="noopener">Baixar {esc(e["nome"])} '
+            f'<small>{esc(e["versao"])} · {canal(e)} ↗</small></a>')
+
 def externos_html():
-    if not externas():
-        return "<small>Sem distribuição externa confirmada.</small>"
-    return "\n".join(
-        f'<a class="botao" href="{esc(e["url_externa"])}" rel="noopener">Baixar {esc(e["nome"])} '
-        f'<small>{esc(e["versao"])} · {TIPOS[e["tipo"]]} · CurseForge ↗</small></a>' for e in externas())
+    return "\n".join(link_externo(e) for e in externas()
+                     if e == atual(e["produto"]) and e["produto"] not in {"marreta", "guardiao"})
 
 def tabela():
     linhas = []
@@ -99,7 +108,7 @@ def tabela():
         if e["estado"] == "publicado":
             st = f'{TIPOS[e["tipo"]]}, publicada · <a href="{esc(e["arquivo"])}">JAR</a> · <code>{esc(e["sha256"][:12])}…</code>'
         elif e["estado"] == "externo":
-            st = (f'{TIPOS[e["tipo"]]}, publicada no CurseForge (confirmada em {esc(e["confirmado_em"])}) · '
+            st = (f'{TIPOS[e["tipo"]]}, publicada em {canal(e)} (confirmada em {esc(e["confirmado_em"])}) · '
                   f'<a href="{esc(e["url_externa"])}" rel="noopener">arquivo</a>.{verif(e)}')
         elif e["estado"] == "candidata":
             st = 'Candidata anterior, sem download' if e.get('anterior') else f'Candidata a {TIPOS[e["tipo_alvo"]]}, ainda sem download'
@@ -117,7 +126,7 @@ def readme_bloco():
     for e in externas():
         v = e.get("ultima_verificacao")
         out.append(f'- **{e["nome"]}** {e["versao"]} ({TIPOS[e["tipo"]]}, {e["plataforma"]}): '
-                   f'[arquivo no CurseForge]({e["url_externa"]}), publicada e confirmada em {e["confirmado_em"]}. '
+                   f'[arquivo em {canal(e)}]({e["url_externa"]}), publicada e confirmada em {e["confirmado_em"]}. '
                    f'Sem cópia nem hash locais.' + (f' Última checagem pública {v["data"]}: {v["resultado"]} ({v["detalhe"]}).' if v else ""))
     for e in CAT["entradas"]:
         if e["estado"] in ("candidata", "nao-verificada"):
@@ -133,14 +142,13 @@ def sums():
 
 def versoes():
     """Só o que tem download: é o que a ferramenta WebMCP (docs/webmcp.js) entrega."""
-    atuais = {e["produto"]: e["id"] for e in publicadas()}
     out = []
     for e in publicadas() + externas():
         d = {"mod": e["nome"], "versao": e["versao"], "tipo": TIPOS[e["tipo"]], "plataforma": e["plataforma"]}
         if e["estado"] == "publicado":
-            d.update(url=url(e), sha256=e["sha256"], atual=atuais[e["produto"]] == e["id"])
+            d.update(url=url(e), sha256=e["sha256"], atual=e == atual(e["produto"]))
         else:
-            d.update(url=e["url_externa"], confirmado_em=e["confirmado_em"])
+            d.update(url=e["url_externa"], confirmado_em=e["confirmado_em"], atual=e == atual(e["produto"]))
         out.append(d)
     return json.dumps({"downloads": out}, ensure_ascii=False, indent=1) + "\n"
 
