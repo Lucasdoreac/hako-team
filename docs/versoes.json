@@ -25,7 +25,7 @@
    "plataforma": "Minecraft Java 26.4.1 · Fabric",
    "url": "https://lucasdoreac.github.io/hako-team/hako-marreta-fabric-0.1.2.jar",
    "sha256": "04c8254b1a365c70e1ba551a208acfa9fe3c081ed78067ffa6d527be3163cea7",
-   "atual": true
+   "atual": false
   },
   {
    "mod": "Marreta Bedrock",
@@ -33,7 +33,26 @@
    "tipo": "Release",
    "plataforma": "Minecraft Bedrock",
    "url": "https://www.curseforge.com/minecraft-bedrock/addons/marreta/files/10587281",
-   "confirmado_em": "2026-12-24"
+   "confirmado_em": "2026-12-24",
+   "atual": false
+  },
+  {
+   "mod": "Marreta",
+   "versao": "0.1.3",
+   "tipo": "Release",
+   "plataforma": "Minecraft Java 26.4.1 · Fabric",
+   "url": "https://lucasdoreac.itch.io/marreta-java",
+   "confirmado_em": "2026-12-27",
+   "atual": true
+  },
+  {
+   "mod": "Marreta Bedrock",
+   "versao": "1.3.11",
+   "tipo": "Release",
+   "plataforma": "Minecraft Bedrock",
+   "url": "https://lucasdoreac.itch.io/marreta",
+   "confirmado_em": "2026-12-27",
+   "atual": true
   }
  ]
 }

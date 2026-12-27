@@ -51,7 +51,7 @@
       "evidencia_publicacao": "Arquivo 10587281 do projeto 1856455 no CurseForge, aprovado e publicado como Release, conferido no painel autenticado em 24/12/2026 (relato do Dot, revisão do PR 4). Sete arquivos antigos foram arquivados com autorização do Hako.",
       "confirmado_em": "2026-12-24",
       "ultima_verificacao": {
-        "data": "2026-12-25",
+        "data": "2026-12-27",
         "resultado": "inconclusiva",
         "detalhe": "HTTP 403 sem login; não apaga a confirmação anterior"
       },
@@ -70,6 +70,30 @@
       "evidencia_publicacao": "GitHub Pages dos mods Hako, downloads/hako-marreta-fabric-0.1.2.jar (HTTP 200, 69.950 bytes e comparação binária exata). Publicação 51919003651, commit 0e7fcab. Independente do CurseForge.",
       "confirmado_em": "2026-12-26",
       "nota": "Poses das oito ferramentas ajustadas. Durabilidade vanilla por material."
+    },
+    {
+      "produto": "marreta",
+      "nome": "Marreta",
+      "plataforma": "Minecraft Java 26.4.1 · Fabric",
+      "tipo": "release",
+      "id": "marreta-java-0.1.3",
+      "versao": "0.1.3",
+      "estado": "externo",
+      "url_externa": "https://lucasdoreac.itch.io/marreta-java",
+      "confirmado_em": "2026-12-27",
+      "evidencia_publicacao": "itch.io 22025450, download público HTTP 200, 70005 bytes, SHA-256 94207541d6f9319754948f78e7e17a1ab33667b0bcbfe3ed02db562861f2b2c2"
+    },
+    {
+      "produto": "marreta-bedrock",
+      "nome": "Marreta Bedrock",
+      "plataforma": "Minecraft Bedrock",
+      "tipo": "release",
+      "id": "marreta-bedrock-1.3.11",
+      "versao": "1.3.11",
+      "estado": "externo",
+      "url_externa": "https://lucasdoreac.itch.io/marreta",
+      "confirmado_em": "2026-12-27",
+      "evidencia_publicacao": "itch.io 21979038, download público HTTP 200, 2156993 bytes, SHA-256 1e538b52a55aa62f9b8f1fb52c0cb400d82120e75e42482a19d670ec6ca30c12"
     }
   ]
 }
